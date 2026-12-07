@@ -1,9 +1,13 @@
 # security-notes
 
 whoami 	Sistemde kim olduğunuzu söyler
+
 echo 	Sağlanan bazı özel metin çıktı
+
 ls 	Güncel klasörde ne olduğunu listeleyin
+
 cd 	değiştirme dizini – bir klasöre geçin
+
 cat 	Bir dosyanın içeriğini gösterin
 pwd 	Yazı tipi çalışma dizini - "neredeyim?"
 cd .. bir üst dizine çıkmak için kullanılır
