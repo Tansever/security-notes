@@ -77,4 +77,5 @@ Paket kaldır : sudo pacman -R nmap
 
 
 
+
 ls -a: gizli dosyalrı gösterir
