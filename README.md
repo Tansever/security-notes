@@ -1,23 +1,18 @@
 # security-notes
-
 whoami 	Sistemde kim olduğunuzu söyler
-
 echo 	Sağlanan bazı özel metin çıktı
-
 ls 	Güncel klasörde ne olduğunu listeleyin
-
 cd 	değiştirme dizini – bir klasöre geçin
-
 cat 	Bir dosyanın içeriğini gösterin
-pwd 	Yazı tipi çalışma dizini - "neredeyim?"
+pwd 	Yazı tipi çalışma dizini - "neredeyim?"                                                
 cd .. bir üst dizine çıkmak için kullanılır
 which :Komutun dosyasının nerede olduğunu gösterir    which ls
 clear / Ctrl+L Ekranı temizler clear
 touch Boş dosya oluşturur touch notlar.txt   touch cemre.txt
- echo "ben halimi çok ama çok seviyorum" > cemre.txt böylede açtııgm dosyanın içine birşeyler yazıyorum içini okumak içinde cat cemre.txt yazıyorum
- Boyutları okunur gösterir (K, M, G) ls -lah
- rm : komutu dosya diler   rm not.txt  
- id : Kullanıcı ve grup numaralarını gösterir
+echo "ben halimi çok ama çok seviyorum" > cemre.txt böylede açtııgm dosyanın içine birşeyler yazıyorum içini okumak içinde cat cemre.txt yazıyorum
+Boyutları okunur gösterir (K, M, G) ls -lah
+rm : komutu dosya diler   rm not.txt  
+id : Kullanıcı ve grup numaralarını gösterir
 chown:  Sahibi değiştirir (root yetkisi gerekir)
 su: Başka kullanıcıya geçer, onun şifresini ister
 sudo: Komutu root yetkisiyle çalıştırır, kendi şifreni ister
@@ -61,7 +56,6 @@ bandit çözerken şunu yaşadım dosyanın adı bu --spaces in this filename-- 
 ;: Komutları sırayla çalıştırır
 &: Komutu arka planda çalıştırır
 *: Joker: "hepsi". ./* bulunduğun klasördeki her dosya
-
 
 
 Paket listesini güncelle : sudo pacman -Sy                     
