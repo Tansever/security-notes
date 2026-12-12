@@ -64,18 +64,85 @@ Paket kur : sudo pacman -S nmap
 Paket ara : pacman -Ss nmap
 Paket kaldır : sudo pacman -R nmap
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ls -a: gizli dosyalrı gösterir
+
+
+base64 / base64 -d :Base64'e çevirir / Base64'ü çözer
+tr :Harf kaydırma (ROT13 gibi) şifrelerini çözmek için de kullanılır
+xxd / xxd -r : Dosyayı hex görünümüne çevirir / hex'ten dosyaya geri çevirir
+tar :Arşiv açar (-xf) veya oluşturur (-cf)
+gzip -d: .gz dosyasını açar
+bzip2 -d : .bz2 dosyasını açar
+mktemp -d : /tmp içinde tahmin edilemez adlı bir çalışma klasörü açar
+
+ls -l: dosyaları detaylı listeler (izin, sahip, boyut, tarih).
+ls -a: gizli dosyalar (adı . ile başlayanlar) dahil hepsini listeler.
+
+İlk karakteri boş ver. Kalan 9 harf 3'erli üç gruba ayrılıyor:
+
+rwx → dosyanın sahibi
+r-x → grup
+r-- → diğer herkes
+
+Harflerin anlamı:
+
+r = okuyabilir
+w = yazabilir
+x = çalıştırabilir
+- = o izin yok
+
+Soru: rw-r--r-- görürsen dosyanın sahibi ne yapabilir, diğer herkes ne yapabilir?
+: Sahibi okuyup yazabilir, diğer herkes sadece okuyabilir.
+
+
+CHMOD----------------------------------------------------------------------------------------------------------
+
+• Güvenlikteki karşılığı: Yetki yükseltme (privilege escalation, kısaca privesc). Yanlış izinli dosyaları bulup normal kullanıcıdan root'a geçmek.
+
+ls -l yazınca -rwxr-xr-- bu tarz şeyler çıkıyor.    
+Grup       Örnek   Kim
+1. grup    rwx     Dosyanın sahibi
+2. grup    r-x     Grup
+3. grup    r--     Diğer herkes
+
+Harflerin anlamı:
+• r = okuyabilir (read)
+• w = yazabilir (write)
+• x = çalıştırabilir (execute)
+• - = o izin yok
+Örnek: rw-r--r-- → sahibi okur ve yazar, grup ve diğer herkes sadece okur.
+Kural: her grubu kendi içinde topla, sonra üç rakamı yan yana yaz. Grupları birbiriyle toplama.
+Örnek 1: rwxr-xr--
+rwx = 4+2+1 = 7
+r-x = 4+0+1 = 5
+r-- = 4+0+0 = 4
+→ 754
+
+chmod <700> <deneme.txt>
+
+Harfle chmod (izin ver / kaldır)
+• + = izin ekle
+• - = izin kaldır
+chmod +x deneme.txt   # çalıştırma izni ekle
+chmod -r deneme.txt   # okuma izni kaldır
+chmod +r deneme.txt   # okuma iznini geri ver
+
+
+SUID-----------------------------------------------------------------------------------------------------------
+
+SUID'li program, kim çalıştırırsa çalıştırsın dosyanın sahibinin yetkisiyle çalışır. Sahibi root ise program root gibi çalışır.
+
+ls -l /usr/bin/passwd
+.rwsr-xr-x root /usr/bin/passwd
+x yerinde s var: s = çalıştırılabilir + SUID.
+Neden passwd'de var: Şifre dosyasına sadece root yazabilir. Şifreni değiştirebilmen için passwd bir anlığına root gibi çalışır.
+Neden tehlikeli: Program içinden başka komut çalıştırabiliyorsa, o komut da root olarak çalışır. Saldırgan root olur (privesc).
+
+• passwd, sudo, su gibi olanlar normal.
+• find, vim, bash, python çıkarsa tehlikeli.
+• Bu programların listesi: GTFOBins sitesi.
+
+
+
+
+
