@@ -211,6 +211,17 @@ Güvenlikte: grep -rli "password" . → şifre geçen dosyaları bulur
 
 FİND-----------------------------------------------------------------------------------------------------------
 
+ind = dosyanın kendisini bulur (grep içini arardı, karıştırma).
+find . -name "*.sh"                       # adı .sh ile biten dosyaları bul
+find / -perm -4000 -type f 2>/dev/null    # SUID'li dosyaları bul
+
+Mantık:
+find → ara
+. veya / → nereden başla (. bu klasör, / en tepeden)
+-name → ada göre
+-perm → izne göre
+
+
 find → dosyanın kendisini arar (grep içini arardı)
 find . -name "merhaba.sh"      # ada göre bul
 find . -name "*.sh"            # .sh ile biten her şey
@@ -313,4 +324,24 @@ dakika  saat  gün  ay  hafta-günü   komut
 * = "her" (her gün, her ay...)
 CachyOS'ta crontab yok, yerine systemd timer var — ama sunucularda cron görürsün
 
+file:///home/cemre/%C4%B0ndirilenler/Linux%20Komut%20Kopya%20Ka%C4%9F%C4%B1d%C4%B1.pdf
+file:///home/cemre/%C4%B0ndirilenler/Linux%20Calisma%20Notu%20-%20Tam.pdf
 file:///home/cemre/%C4%B0ndirilenler/Linux%20Cheatsheet.pdf
+
+
+AKLIMA İLK GELEN KOMUTLAR 
+grep 
+find 
+echo
+touch
+cat
+ls
+ls -a
+ls -l
+sudo
+nano
+/  
+|   
+chmod
+SUID
+ssh
