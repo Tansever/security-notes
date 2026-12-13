@@ -142,7 +142,119 @@ Neden tehlikeli: Program içinden başka komut çalıştırabiliyorsa, o komut d
 • find, vim, bash, python çıkarsa tehlikeli.
 • Bu programların listesi: GTFOBins sitesi.
 
+BASH SCRİPT----------------------------------------------------------------------------------------------------
 
+Bash script nedir
+Komutları bir dosyaya yazıp hepsini sırayla çalıştırmak.
 
+Script yazma adımları
+
+nano dosya.sh        # dosyayı aç, yaz
+chmod +x dosya.sh    # çalıştırma izni ver
+./dosya.sh           # çalıştır (./ ile ad arasında boşluk yok)
+İlk satır her zaman: #!/bin/bash (sadece bir kere)
+echo → ekrana yazı yazdırır
+Yeni dosyada x izni yoktur. Unutursan hata: not an executable file
+
+1. Değişken (kutu)
+
+isim="Cemre"
+echo "Merhaba $isim"
+= yanında boşluk yok
+$ + kutunun adı ($isim, $Cemre değil)
+Aynı kutuya iki kere değer verirsen alttaki geçerli olur
+
+2. if (eğer)
+
+if [ "$isim" = "Cemre" ]; then
+    echo "Hoş geldin"
+else
+    echo "Sen kimsin?"
+fi
+[ ] içinde boşluk olacak
+fi = if bitti
+Büyük/küçük harf fark eder: cemre ≠ Cemre
+
+3. Döngü (for)
+
+for meyve in elma armut muz
+do
+    echo "$meyve"
+done
+Aynı işi her şey için tekrar yapar
+
+4. Klasör tarayan script
+
+#!/bin/bash
+for dosya in *
+do
+    if [ -d "$dosya" ]; then
+        echo "Klasör: $dosya"
+    else
+        echo "Dosya: $dosya"
+    fi
+done
+* = bu klasördeki her şey
+-d = klasör mü? (d = directory)
+Script dosyanın adına değil, gerçekte ne olduğuna bakar
+
+GREP-----------------------------------------------------------------------------------------------------------
+
+grep → dosyanın içinde kelime arar
+grep "kelime" dosya        # dosyada ara
+grep -i "kelime" dosya     # büyük/küçük harfe bakma
+grep -r "kelime" .         # bu klasördeki her yerde ara
+grep -rl "kelime" .        # sadece dosya adlarını göster
+. = bu klasör
+-r home'da çok uzun çıktı verir, -l ile kullan
+Güvenlikte: grep -rli "password" . → şifre geçen dosyaları bulur
+
+FİND-----------------------------------------------------------------------------------------------------------
+
+find → dosyanın kendisini arar (grep içini arardı)
+find . -name "merhaba.sh"      # ada göre bul
+find . -name "*.sh"            # .sh ile biten her şey
+find . -maxdepth 1 -type f     # sadece dosyalar (bu klasör)
+find . -maxdepth 1 -type d     # sadece klasörler
+find / -perm -4000 -type f 2>/dev/null   # SUID'li dosyaları bul
+-maxdepth 1 → içlere girme, sadece bu klasör
+-type f = dosya, -type d = klasör
+2>/dev/null → hataları gizle
+
+AWK------------------------------------------------------------------------------------------------------------
+
+awk nedir? Bir satırı sütunlara böler, istediğin sütunu alırsın.
+echo "cemre 25 istanbul" | awk '{print $1}'   # 1. sütun
+ls -l | awk '{print $NF}'                      # son sütun ($NF)
+Satırı boşluklara göre sütunlara böler
+$1 $2 $3... = sütunlar, $NF = son sütun
+Hep | (pipe) ile kullanılır
+
+SED------------------------------------------------------------------------------------------------------------
+
+sed nedir? Bir yazının içindeki kelimeyi başka kelimeyle değiştirir (bul-değiştir gibi).
+
+sed → yazının içinde bul-değiştir
+
+echo "merhaba cemre" | sed 's/cemre/halim/'   # ekranda değiştir
+sed 's/Merhaba/Selam/' merhaba.sh             # dosyayı ekranda göster (dokunmaz)
+sed -i 's/Merhaba/Selam/' merhaba.sh          # dosyanın içine yaz (kalıcı)
+s/eski/yeni/ → eskiyi bul, yeni koy
+-i yoksa → sadece ekranda gösterir, dosya değişmez
+-i → kalıcı değiştirir, geri alınamaz. Önce -i'siz dene, doğruysa uygula
+
+SSH-----------------------------------------------------------------------------------------------------------
+
+SSH nedir? Başka bir bilgisayara (sunucuya) uzaktan bağlanıp komut çalıştırmanı sağlar. Sanki o bilgisayarın başındaymışsın gibi.
+Kalıp:
+
+ssh kullanıcı@adres
+
+Örnek:
+
+ssh cemre@192.168.1.50
+cemre → bağlanacağın kullanıcı
+@ → "şu adreste" demek
+192.168.1.50 → bağlanacağın bilgisayarın adresi (IP)
 
 
