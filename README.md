@@ -250,6 +250,12 @@ Kalıp:
 
 ssh kullanıcı@adres
 
+ssh kullanıcı@adres -p port
+ssh bandit0@bandit.labs.overthewire.org -p 2220
+kullanıcı → kim olarak bağlanıyorsun
+adres → nereye (IP veya site adı)
+-p port → hangi kapıdan
+
 Örnek:
 
 ssh cemre@192.168.1.50
@@ -257,4 +263,54 @@ cemre → bağlanacağın kullanıcı
 @ → "şu adreste" demek
 192.168.1.50 → bağlanacağın bilgisayarın adresi (IP)
 
+PORT--------------------------------------------------------------------------------------------------------
 
+Port = bilgisayarın hangi kapısı. Bir bilgisayarın tek adresi var ama çok kapısı:
+22 → SSH
+80 → web sitesi
+-p yazmazsan otomatik 22 denenir.
+
+SSH KEY--------------------------------------------------------------------------------------------------------
+
+SSH key (anahtar).
+
+Bir bilgisayara iki şekilde girersin:
+
+Şifreyle → bildiğin yöntem, şifre sorar
+Anahtarla → şifre yok, bir dosya gösterirsin, kapı açılır
+
+Anahtarın iki parçası var, bunu anlaman önemli:
+
+Özel anahtar (private key) → senin elindeki, kimseye verilmeyen. Dosya adı genelde id_rsa
+Açık anahtar (public key) → sunucuya konan. Dosya adı genelde id_rsa.pub
+Mantık: Kapı (sunucu) senin public anahtarını tanıyor. Sen elindeki private anahtarı gösterince, "evet bu o kişi" deyip açıyor.
+Benzetme: Private key = evinin anahtarı (cebinde). Public key = kapının kilidi (kapıda). Doğru anahtar doğru kilide uyunca açılır.
+
+Normalde böyle bağlanıyorsun:
+
+ssh cemre@adres
+Bunu yazınca sunucu sana şifre sorar. Şifreyi bilmen lazım.
+Ama bazen şifre yerine anahtar dosyan olur. O zaman şifre sormasını istemezsin, "şifre yerine şu dosyaya bak" dersin:,
+ssh -i id_rsa cemre@adres
+Tek fark ortadaki -i id_rsa. Anlamı: "şifre sorma, bu dosyayı anahtar olarak kullan."
+-i → "anahtar dosyası kullanacağım" demek
+id_rsa → anahtar dosyasının adı
+Yani:
+ssh cemre@adres → şifre sorar
+ssh -i id_rsa cemre@adres → şifre sormaz, dosyaya bakar
+
+CRON-----------------------------------------------------------------------------------------------------------
+
+cron → komutu belli zamanlarda otomatik çalıştırır
+crontab -l     # görevleri listele
+crontab -e     # görev ekle/düzenle
+Cron satırı (baştaki 5 değer = zaman):
+
+dakika  saat  gün  ay  hafta-günü   komut
+  0      3     *    *      *        /yedek.sh
+→ "Her gün saat 03:00'te /yedek.sh çalıştır"
+
+* = "her" (her gün, her ay...)
+CachyOS'ta crontab yok, yerine systemd timer var — ama sunucularda cron görürsün
+
+file:///home/cemre/%C4%B0ndirilenler/Linux%20Cheatsheet.pdf
